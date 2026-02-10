@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pokétch Digital Clock</title>
+  <link rel="stylesheet" href="styles/styles.css" />
+</head>
+<body>
+
+<div class="poketch">
+  <div class="screen off" id="screen">
+    <div class="clock">
+      <img class="digit">
+      <img class="digit">
+      <img class="colon">
+      <img class="digit">
+      <img class="digit">
+    </div>
+  </div>
+  <button id="music-toggle" class="music-button" aria-pressed="true">Music: On</button>
+  <div class="volume-control">
+    <input id="volume-slider" class="volume-slider" type="range" min="0" max="100" value="50" aria-label="Volume" />
+    <span id="volume-value" class="volume-value">50%</span>
+  </div>
+</div>
+
+<script src="scripts/clock.js"></script>
+</body>
+</html>

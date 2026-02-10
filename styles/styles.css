@@ -1,0 +1,222 @@
+:root {
+  --scale: 2;
+}
+
+/* Import PixelMix from the provided CDN; fallback to monospace if unavailable */
+@import url(https://db.onlinewebfonts.com/c/e91cfb72ba9694aa6853e675383b04c2?family=pixelmix+Regular);
+
+* {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+@font-face{
+    font-family: "pixelmix Regular";
+    src: url("https://db.onlinewebfonts.com/t/e91cfb72ba9694aa6853e675383b04c2.eot");
+    src: url("https://db.onlinewebfonts.com/t/e91cfb72ba9694aa6853e675383b04c2.eot?#iefix")format("embedded-opentype"),
+        url("https://db.onlinewebfonts.com/t/e91cfb72ba9694aa6853e675383b04c2.woff")format("woff"),
+        url("https://db.onlinewebfonts.com/t/e91cfb72ba9694aa6853e675383b04c2.woff2")format("woff2"),
+        url("https://db.onlinewebfonts.com/t/e91cfb72ba9694aa6853e675383b04c2.ttf")format("truetype"),
+        url("https://db.onlinewebfonts.com/t/e91cfb72ba9694aa6853e675383b04c2.svg#pixelmix Regular")format("svg");
+    font-weight:normal;
+    font-style:normal;
+    font-display:swap;
+}
+
+body {
+  margin: 0;
+  background: #111;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: 'pixelmix Regular', monospace, system-ui, -apple-system;
+}
+
+
+.poketch {
+  position: relative;
+  transform: scale(var(--scale));
+  transform-origin: center;
+}
+
+
+.screen {
+  width: 196px;
+  height: 164px;
+  background-repeat: no-repeat;
+  position: relative;
+  cursor: pointer;
+}
+
+.screen.on {
+  background-image: url("../assets/backgrounds/background-screen-on.png");
+}
+
+.screen.off {
+  background-image: url("../assets/backgrounds/background-screen-off.png");
+}
+
+.clock {
+  position: absolute;
+  left: 48%;
+  transform: translateX(-50%);
+  bottom:46px;
+  display: flex;
+  align-items: center;
+}
+
+.clock img {
+  width: 36px;   
+  height: 80px;
+  margin: 0;
+  gap:0;
+}
+
+/* Music toggle button */
+.music-button {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -44px;
+  display: inline-block;
+  padding: 6px 12px;
+  background: #70b070; 
+  color: #385030;
+  border: 1px solid #385030; 
+  border-radius: 2px; 
+  font-family: 'pixelmix Regular', monospace, system-ui, -apple-system;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow:
+    3px 3px 0 #1a1300, 
+    -1px -1px 0 #fff inset, 
+    1px 1px 0 #508050 inset; 
+  image-rendering: pixelated;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.music-button[aria-pressed="false"] {
+  /* keep layout; actual palette is controlled by screen on/off selectors below */
+}
+
+/* Slightly scale up on hover to mimic chunky pixel press */
+.music-button:hover {
+  transform: translateX(-50%) scale(1.02);
+}
+
+/* Volume control (pixel style) */
+.volume-control {
+  position: absolute;
+  left: 60%;
+  transform: translateX(-50%);
+  bottom: -84px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.volume-slider {
+  width: 120px;
+  height: 12px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: #70b070; 
+  border: 1px solid #385030; 
+  padding: 0;
+  border-radius: 2px;
+}
+
+/* WebKit thumb */
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  background: #9fd69f; 
+  border: 1px solid #385030;
+  border-radius: 2px;
+  box-shadow: 2px 2px 0 #0f2a0f;
+}
+
+/* Firefox thumb */
+.volume-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: #9fd69f; 
+  border: 1px solid #385030;
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 #0f2a0f;
+}
+
+.volume-slider:focus {
+  outline: none;
+}
+
+.volume-value {
+  display: inline-block;
+  min-width: 36px;
+  text-align: left;
+  font-family: 'pixelmix Regular', monospace, system-ui;
+  font-weight: 700;
+  font-size: 12px;
+  color: #fff;
+  text-shadow: 1px 1px 0 #000;
+}
+
+/* Palette rules tied to screen state. Use ONLY the provided greens for each state. */
+/* Screen ON palette: #60a880 (soft), #80e080 (light), #388868 (mid-dark) */
+.poketch .screen.on + .music-button {
+  background: #80e080;
+  color: #388868;
+  border-color: #388868;
+  box-shadow: 3px 3px 0 #60a880, -1px -1px 0 #80e080 inset, 1px 1px 0 #388868 inset;
+}
+.poketch .screen.on ~ .volume-control .volume-slider {
+  background: #80e080;
+  border-color: #388868;
+}
+.poketch .screen.on ~ .volume-control .volume-slider::-webkit-slider-thumb {
+  background: #60a880;
+  border: 1px solid #388868;
+  box-shadow: 2px 2px 0 #388868;
+}
+.poketch .screen.on ~ .volume-control .volume-slider::-moz-range-thumb {
+  background: #60a880;
+  border: 1px solid #388868;
+  box-shadow: 2px 2px 0 #388868;
+}
+
+/* Screen OFF palette: #385030 (dark), #70b070 (mid), #385030 (dark) */
+.poketch .screen.off + .music-button {
+  background: #70b070;
+  color: #385030;
+  border-color: #385030;
+  box-shadow: 3px 3px 0 #385030, -1px -1px 0 #70b070 inset, 1px 1px 0 #385030 inset;
+}
+.poketch .screen.off ~ .volume-control .volume-slider {
+  background: #70b070;
+  border-color: #385030;
+}
+.poketch .screen.off ~ .volume-control .volume-slider::-webkit-slider-thumb {
+  background: #385030;
+  border: 1px solid #385030;
+  box-shadow: 2px 2px 0 #385030;
+}
+.poketch .screen.off ~ .volume-control .volume-slider::-moz-range-thumb {
+  background: #385030;
+  border: 1px solid #385030;
+  box-shadow: 2px 2px 0 #385030;
+}
+
+@media (max-width: 480px) {
+  :root { --scale: 1.5; }
+}
+
+@media (max-width: 360px) {
+  :root { --scale: 1; }
+}
