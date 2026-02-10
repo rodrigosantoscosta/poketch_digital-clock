@@ -76,15 +76,19 @@ body {
 /* Music toggle button */
 .music-button {
   position: absolute;
-  left: 50%;
+  left: 80%;
   transform: translateX(-50%);
-  bottom: -44px;
-  display: inline-block;
-  padding: 6px 12px;
-  background: #70b070; 
+  bottom: -42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  max-width: 36px;
+  height: 32px;
+  background: #70b070;
   color: #385030;
-  border: 1px solid #385030; 
-  border-radius: 2px; 
+  border: 1px solid hsl(105, 25%, 25%);
+  border-radius: 6px;
   font-family: 'pixelmix Regular', monospace, system-ui, -apple-system;
   font-weight: 700;
   font-size: 12px;
@@ -92,13 +96,9 @@ body {
   text-transform: uppercase;
   line-height: 1;
   cursor: pointer;
-  box-shadow:
-    3px 3px 0 #1a1300, 
-    -1px -1px 0 #fff inset, 
-    1px 1px 0 #508050 inset; 
+  box-shadow: 3px 3px 0 #1a1300, -1px -1px 0 #fff inset, 1px 1px 0 #508050 inset;
   image-rendering: pixelated;
-  -webkit-font-smoothing: none;
-  -moz-osx-font-smoothing: grayscale;
+  z-index: 2;
 }
 
 .music-button[aria-pressed="false"] {
@@ -110,10 +110,129 @@ body {
   transform: translateX(-50%) scale(1.02);
 }
 
+/* Play/Pause button (sibling of music button) */
+.play-button {
+  position: absolute;
+  left: 30%;
+  transform: translateX(-50%);
+  bottom: -42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  min-width: 112px;
+  height: 32px;
+  background: #70b070;
+  color: #385030;
+  border: 1px solid #385030;
+  border-radius: 6px;
+  font-family: 'pixelmix Regular', monospace, system-ui, -apple-system;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 3px 6px 0 #1a1300, -1px -1px 0 #fff inset, 1px 1px 0 #508050 inset;
+  image-rendering: pixelated;
+  z-index: 5; /* above the music button */
+}
+
+/* Loader (three pixel dots) positioned above controls; hidden by default */
+.audio-loader {
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  pointer-events: none;
+}
+.audio-loader.hidden { display: none; }
+.audio-loader .dot {
+  width: 10px;
+  height: 10px;
+  background: #70b070;
+  border: 1px solid #385030;
+  border-radius: 2px;
+  box-shadow: 2px 2px 0 #0f2a0f;
+  image-rendering: pixelated;
+  transform-origin: center;
+  animation: pulse 900ms infinite ease-in-out;
+}
+.audio-loader .dot:nth-child(2) { animation-delay: 120ms; }
+.audio-loader .dot:nth-child(3) { animation-delay: 240ms; }
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: .45; }
+  50% { transform: scale(1.6); opacity: 1; }
+  100% { transform: scale(1); opacity: .45; }
+}
+
+/* Palette rules for new controls tied to screen state */
+.poketch .screen.on + .audio-loader .dot,
+.poketch .screen.on ~ .play-button {
+  background: #60a880;
+  color: #388868;
+  border-color: #388868;
+  box-shadow: 3px 3px 0 #60a880, -1px -1px 0 #80e080 inset, 1px 1px 0 #388868 inset;
+}
+.poketch .screen.off + .audio-loader .dot,
+.poketch .screen.off ~ .play-button {
+  background: #70b070;
+  color: #385030;
+  border-color: #385030;
+  box-shadow: 3px 3px 0 #385030, -1px -1px 0 #70b070 inset, 1px 1px 0 #385030 inset;
+}
+
+/* Speaker icon inside music button */
+.music-button .speaker-icon {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  vertical-align: middle;
+  fill: currentColor;
+}
+.music-button .music-label {
+  font-size: 12px;
+}
+
+/* Muted icon: hidden by default, shown when aria-pressed is false */
+.music-button .speaker-muted-icon {
+  width: 18px;
+  height: 18px;
+  display: none;
+  vertical-align: middle;
+  fill: currentColor;
+}
+.music-button[aria-pressed="false"] .speaker-icon {
+  display: none;
+}
+.music-button[aria-pressed="false"] .speaker-muted-icon {
+  display: inline-block;
+}
+
+/* Adjust palette rules for music button and icon */
+.poketch .screen.on + .music-button,
+.poketch .screen.on ~ .music-button {
+  background: #80e080;
+  color: #388868;
+  border-color: #388868;
+  box-shadow: 3px 3px 0 #60a880, -1px -1px 0 #80e080 inset, 1px 1px 0 #388868 inset;
+}
+.poketch .screen.off + .music-button,
+.poketch .screen.off ~ .music-button {
+  background: #70b070;
+  color: #385030;
+  border-color: #385030;
+  box-shadow: 3px 3px 0 #385030, -1px -1px 0 #70b070 inset, 1px 1px 0 #385030 inset;
+}
+
 /* Volume control (pixel style) */
 .volume-control {
   position: absolute;
-  left: 60%;
+  left: 50%;
   transform: translateX(-50%);
   bottom: -84px;
   display: flex;

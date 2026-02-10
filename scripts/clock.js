@@ -14,6 +14,10 @@ bgAudio.id = "bg-audio";
 bgAudio.style.display = "none";
 document.body.appendChild(bgAudio);
 
+// UI: play/pause button and loader
+const playPauseBtn = document.getElementById("play-pause");
+const audioLoader = document.getElementById("audio-loader");
+
 // Music control state and UI
 let musicEnabled = true; // user-controlled mute/play state
 const musicToggle = document.getElementById("music-toggle");
@@ -21,7 +25,10 @@ const musicToggle = document.getElementById("music-toggle");
 function updateMusicButton() {
   if (!musicToggle) return;
   musicToggle.setAttribute("aria-pressed", musicEnabled ? "true" : "false");
-  musicToggle.textContent = musicEnabled ? "Music: On" : "Music: Off";
+  const label = musicToggle.querySelector(".music-label");
+  if (label) {
+    label.textContent = musicEnabled ? "Music: On" : "Music: Off";
+  }
 }
 
 if (musicToggle) {
@@ -58,6 +65,25 @@ function tryPlayAudio() {
   });
 }
 
+function showLoader() {
+  if (!audioLoader) return;
+  audioLoader.classList.remove("hidden");
+  audioLoader.setAttribute("aria-hidden", "false");
+}
+
+function hideLoader() {
+  if (!audioLoader) return;
+  audioLoader.classList.add("hidden");
+  audioLoader.setAttribute("aria-hidden", "true");
+}
+
+function updatePlayButton() {
+  if (!playPauseBtn) return;
+  const isPlaying = !bgAudio.paused && !bgAudio.ended;
+  playPauseBtn.textContent = isPlaying ? "Pause" : "Play";
+  playPauseBtn.setAttribute("aria-pressed", isPlaying ? "true" : "false");
+}
+
 function updateAudioState() {
   // Music is controlled only by the music toggle button (musicEnabled)
   const shouldBeUnmuted = musicEnabled;
@@ -67,6 +93,47 @@ function updateAudioState() {
     tryPlayAudio();
   }
 }
+
+// Play/pause button behavior
+if (playPauseBtn) {
+  playPauseBtn.addEventListener("click", () => {
+    // If paused, try to play. If playing, pause.
+    if (bgAudio.paused) {
+      tryPlayAudio();
+    } else {
+      bgAudio.pause();
+    }
+    // Button text will be updated from audio events
+    updatePlayButton();
+  });
+}
+
+// Audio loading lifecycle: show loader while loading, hide when ready/playing
+bgAudio.addEventListener("loadstart", () => {
+  showLoader();
+});
+bgAudio.addEventListener("stalled", () => {
+  showLoader();
+});
+bgAudio.addEventListener("waiting", () => {
+  showLoader();
+});
+bgAudio.addEventListener("canplaythrough", () => {
+  hideLoader();
+  updatePlayButton();
+});
+bgAudio.addEventListener("playing", () => {
+  hideLoader();
+  updatePlayButton();
+});
+bgAudio.addEventListener("pause", () => {
+  updatePlayButton();
+});
+bgAudio.addEventListener("error", (e) => {
+  console.error("Audio failed to load", e);
+  hideLoader();
+  if (playPauseBtn) playPauseBtn.textContent = "Error";
+});
 
 function getDigitsPath() {
   return screen.classList.contains("on")

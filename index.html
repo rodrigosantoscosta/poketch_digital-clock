@@ -17,7 +17,25 @@
       <img class="digit">
     </div>
   </div>
-  <button id="music-toggle" class="music-button" aria-pressed="true">Music: On</button>
+  <!-- Audio loader: visible while background music is loading -->
+  <div id="audio-loader" class="audio-loader hidden" aria-hidden="true">
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </div>
+  <button id="music-toggle" class="music-button" aria-pressed="true" aria-label="Toggle music">
+    <!-- Speaker icon (inline SVG) -->
+    <svg class="speaker-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.06c1.48-.74 2.5-2.26 2.5-4.03zM14 3.23v2.06c3.39.86 6 3.97 6 7.71s-2.61 6.85-6 7.71v2.06c4.5-.95 8-4.97 8-9.77s-3.5-8.82-8-9.77z"/>
+    </svg>
+    <!-- <span class="music-label"></span> -->
+    <!-- Muted speaker icon (hidden when unmuted) -->
+    <svg class="speaker-muted-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z" />
+      <path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 5 L5 19" />
+    </svg>
+  </button>
+  <button id="play-pause" class="play-button" aria-pressed="false">Play</button>
   <div class="volume-control">
     <input id="volume-slider" class="volume-slider" type="range" min="0" max="100" value="50" aria-label="Volume" />
     <span id="volume-value" class="volume-value">50%</span>
