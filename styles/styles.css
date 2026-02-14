@@ -1,5 +1,127 @@
 :root {
   --scale: 2;
+
+  /* UI color variables (these will be updated by the color changer)
+     Default values match the original green palette */
+  --c-soft: #70b070;    /* main button background (off) */
+  --c-dark: #385030;    /* text / border dark */
+  --c-light: #80e080;   /* bright variant (on) */
+  --c-mid: #388868;     /* mid/darker accent */
+  --c-soft2: #60a880;   /* secondary soft */
+  --c-shadow: #1a1300;  /* heavy shadow */
+  --c-thumb: #9fd69f;   /* slider thumb */
+  --c-thumb-dark: #0f2a0f;
+}
+
+.color-changer { --steps: 7; }
+
+/* Color changer visuals: slider uses the provided SVG as its track background.
+   The SVG is inlined and recolored by `scripts/colorChanger.js`. */
+.color-changer {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -120px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  border: 2px solid var(--c-dark);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.25), 0 2px 4px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+.color-slider {
+  width: 152px;  /* Largura exata da sprite SVG */
+  height: 36px;  /* Altura exata da sprite SVG */
+  -webkit-appearance: none;
+  appearance: none;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  outline: none;
+  transition: filter 0.2s ease;
+  position: relative;
+}
+
+.color-slider:hover {
+  filter: brightness(1.1);
+}
+
+.color-slider:active {
+  filter: brightness(0.95);
+}
+
+/* Range thumb styling - O QUADRADO SELETOR da sprite (será recolorido via JS) */
+.color-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 32px;   /* Largura do quadrado */
+  height: 32px;  /* Altura do quadrado */
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  z-index: 10;
+  transition: transform 0.1s ease;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.color-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.05);
+}
+
+.color-slider::-webkit-slider-thumb:active {
+  transform: scale(0.95);
+}
+
+.color-slider::-moz-range-thumb {
+  width: 32px;
+  height: 32px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  z-index: 10;
+  transition: transform 0.1s ease;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.color-slider::-moz-range-thumb:hover {
+  transform: scale(1.05);
+}
+
+.color-slider::-moz-range-thumb:active {
+  transform: scale(0.95);
+}
+
+/* Track styling */
+.color-slider::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 36px;
+  background: transparent;
+  border: none;
+}
+
+.color-slider::-moz-range-track {
+  width: 100%;
+  height: 36px;
+  background: transparent;
+  border: none;
+}
+
+.color-slider:focus {
+  outline: none;
 }
 
 /* Import PixelMix from the provided CDN; fallback to monospace if unavailable */
@@ -76,18 +198,18 @@ body {
 /* Music toggle button */
 .music-button {
   position: absolute;
-  left: 80%;
+  left: 50%;
   transform: translateX(-50%);
   bottom: -42px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 6px 10px;
-  max-width: 36px;
+  max-width: 200px;
   height: 32px;
-  background: #70b070;
-  color: #385030;
-  border: 1px solid hsl(105, 25%, 25%);
+  background: var(--c-soft);
+  color: var(--c-dark);
+  border: 1px solid var(--c-dark);
   border-radius: 6px;
   font-family: 'pixelmix Regular', monospace, system-ui, -apple-system;
   font-weight: 700;
@@ -96,7 +218,7 @@ body {
   text-transform: uppercase;
   line-height: 1;
   cursor: pointer;
-  box-shadow: 3px 3px 0 #1a1300, -1px -1px 0 #fff inset, 1px 1px 0 #508050 inset;
+  box-shadow: 3px 3px 0 var(--c-shadow), -1px -1px 0 #fff inset, 1px 1px 0 var(--c-mid) inset;
   image-rendering: pixelated;
   z-index: 2;
 }
@@ -113,18 +235,18 @@ body {
 /* Play/Pause button (sibling of music button) */
 .play-button {
   position: absolute;
-  left: 30%;
+  left: 40%;
   transform: translateX(-50%);
-  bottom: -42px;
+  bottom: -34px; /* sit slightly higher to overlap music button */
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 10px 18px;
   min-width: 112px;
-  height: 32px;
-  background: #70b070;
-  color: #385030;
-  border: 1px solid #385030;
+  height: 38px;
+  background: var(--c-soft);
+  color: var(--c-dark);
+  border: 1px solid var(--c-dark);
   border-radius: 6px;
   font-family: 'pixelmix Regular', monospace, system-ui, -apple-system;
   font-weight: 700;
@@ -133,7 +255,7 @@ body {
   text-transform: uppercase;
   line-height: 1;
   cursor: pointer;
-  box-shadow: 3px 6px 0 #1a1300, -1px -1px 0 #fff inset, 1px 1px 0 #508050 inset;
+  box-shadow: 3px 6px 0 var(--c-shadow), -1px -1px 0 #fff inset, 1px 1px 0 var(--c-mid) inset;
   image-rendering: pixelated;
   z-index: 5; /* above the music button */
 }
@@ -153,10 +275,10 @@ body {
 .audio-loader .dot {
   width: 10px;
   height: 10px;
-  background: #70b070;
-  border: 1px solid #385030;
+  background: var(--c-soft);
+  border: 1px solid var(--c-dark);
   border-radius: 2px;
-  box-shadow: 2px 2px 0 #0f2a0f;
+  box-shadow: 2px 2px 0 var(--c-thumb-dark);
   image-rendering: pixelated;
   transform-origin: center;
   animation: pulse 900ms infinite ease-in-out;
@@ -245,8 +367,8 @@ body {
   height: 12px;
   -webkit-appearance: none;
   appearance: none;
-  background: #70b070; 
-  border: 1px solid #385030; 
+  background: var(--c-soft);
+  border: 1px solid var(--c-dark);
   padding: 0;
   border-radius: 2px;
 }
@@ -256,20 +378,20 @@ body {
   -webkit-appearance: none;
   width: 18px;
   height: 18px;
-  background: #9fd69f; 
-  border: 1px solid #385030;
+  background: var(--c-thumb);
+  border: 1px solid var(--c-dark);
   border-radius: 2px;
-  box-shadow: 2px 2px 0 #0f2a0f;
+  box-shadow: 2px 2px 0 var(--c-thumb-dark);
 }
 
 /* Firefox thumb */
 .volume-slider::-moz-range-thumb {
   width: 18px;
   height: 18px;
-  background: #9fd69f; 
-  border: 1px solid #385030;
+  background: var(--c-thumb);
+  border: 1px solid var(--c-dark);
   border-radius: 2px;
-  box-shadow: 3px 3px 0 #0f2a0f;
+  box-shadow: 3px 3px 0 var(--c-thumb-dark);
 }
 
 .volume-slider:focus {

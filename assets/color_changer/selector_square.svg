@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 36 36">
+  <!-- Quadrado interno preenchido -->
+  <path d="M0 0 C9.24 0 18.48 0 28 0 C28 7.26 28 14.52 28 22 C18.76 22 9.52 22 0 22 C0 14.74 0 7.48 0 0 Z" fill="#70B070" transform="translate(4,7)"/>
+  
+  <!-- Borda externa do quadrado -->
+  <path d="M0 0 C10.56 0 21.12 0 32 0 C32 10.56 32 21.12 32 32 C21.44 32 10.88 32 0 32 C0 21.44 0 10.88 0 0 Z M2 2 C2 9.26 2 16.52 2 24 C11.24 24 20.48 24 30 24 C30 16.74 30 9.48 30 2 C20.76 2 11.52 2 2 2 Z" fill="#172F1C" transform="translate(2,2)"/>
+  
+  <!-- Base inferior -->
+  <path d="M0 0 C9.24 0 18.48 0 28 0 C28 1.32 28 2.64 28 4 C18.76 4 9.52 4 0 4 C0 2.68 0 1.36 0 0 Z" fill="#508050" transform="translate(4,30)"/>
+</svg>
